@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Script Placement</title>
+</head>
+<body>
+    <h1>Welcome</h1>
+    <p id="message">New year, new goals, new achievements, and new targets! Click the button below to reveal the secret!</p>
+    <button id="revealBtn">Reveal Secret</button>
+
+    <!-- 
+        
+        I placed the script tag right before the body closing tag to ensure the following; 
+        1. Performance: It ensures HTML content loads and displays first, giving users something to see immediately
+        2. DOM Ready: It ensure all HTML elements exist before JavaScript runs, making it easy to safely access them
+        3. No blocking: It ensures JavaScript doesn't block the rendering of the page content
+        4. User Experience: Faster user page appearance
+        
+        Alternative would be using defer attribute in <head>, but placing at end of body
+        is simpler and works well for this use case.
+    -->
+    <script src="/1.1-smart-script-placement/1.1-script.js"></script>
+</body>
+</html>
