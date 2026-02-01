@@ -3,15 +3,14 @@
 // 1.3 - Personalized Welcome System
 
 
-/**
- * Welcomes a user with a personalized message based on their membership status
- * @param {string} name - The user's name (defaults to "Guest")
- * @param {boolean} isMember - Whether the user is a member
- */
+// Function to welcome users with personalized messages
+// It takes a name and membership status where name is set with default = "Guest"
+
 function welcomeUser(name = "Guest", isMember) {
-    // Using conditional logic to determine the appropriate message
+    // Using conditional statements or logic to determine the appropriate message
     if (isMember === true) {
         console.log(`Welcome back, VIP ${name}!`);
+    // Handle case where isMember is not known or has no membershi status
     } else if (isMember === false) {
         console.log(`Hello and welcome, ${name}!`);
     } else {
@@ -20,59 +19,68 @@ function welcomeUser(name = "Guest", isMember) {
     }
 }
 
-// TESTING - Showing all possible outputs
+// TESTING - Showing possible outputs
 
+console.log("Test 1: Member with custom name");
 
-console.log("=== Test 1: Member with custom name ===");
+// Calling the function with the arguments below
 welcomeUser("Alice", true);
-// Output: Welcome back, VIP Alice!
 
-console.log("\n=== Test 2: Non-member with custom name ===");
+
+console.log("Test 2: Non-member with custom name");
+
+// Calling the function with the arguments below
 welcomeUser("Bob", false);
-// Output: Hello and welcome, Bob!
 
-console.log("\n=== Test 3: Member with default name (Guest) ===");
+
+console.log("Test 3: Member with default name (Guest)");
+
+// Calling the function with the arguments below
 welcomeUser(undefined, true);
-// Output: Welcome back, VIP Guest!
 
-console.log("\n=== Test 4: Default name, non-member ===");
+
+console.log("Test 4: Default name, non-member");
+
+// Calling the function with the arguments below
 welcomeUser(undefined, false);
-// Output: Hello and welcome, Guest!
 
-console.log("\n=== Test 5: Only name provided (no membership status) ===");
+
+console.log("Test 5: Only name provided (no membership status)");
+
+// Calling the function with the arguments below
 welcomeUser("Charlie");
-// Output: Hello, Charlie!
 
-console.log("\n=== Test 6: No parameters at all ===");
+
+console.log("Test 6: No parameters at all");
+
+// Calling the function with no arguments
 welcomeUser();
-// Output: Hello, Guest!
 
-console.log("\n=== Test 7: Member with empty string name ===");
+
+console.log("Test 7: Member with empty string name");
+
+// Calling the function with the arguments below
 welcomeUser("", true);
-// Output: Welcome back, VIP !
 
-console.log("\n=== Test 8: Multiple word name ===");
+
+console.log("Test 8: Multiple word name");
+
+// Calling the function with the arguments below
 welcomeUser("Dr. Sarah Johnson", true);
-// Output: Welcome back, VIP Dr. Sarah Johnson!
 
-// ============================================
+
 // EXPLANATION OF KEY CONCEPTS:
-// ============================================
+
 
 /*
 1. DEFAULT PARAMETERS:
-   - name = "Guest" means if no name is provided (or undefined), it defaults to "Guest"
+   - name = "Guest" means if no name is provided or undefined, it defaults to "Guest"
 
 2. BOOLEAN CONDITIONALS:
    - We check isMember === true and isMember === false explicitly
    - This is more precise than just checking if (isMember) 
-   - Handles the case where isMember might be undefined
+   - Handles the case where isMember might be undefined as well
 
 3. TEMPLATE LITERALS:
-   - Using backticks (`) allows us to embed variables with ${variable}
-   - Much cleaner than "Welcome back, VIP " + name + "!"
-
-4. PARAMETER ORDER:
-   - Parameters with defaults should generally come last
-   - But here name has a default and comes first, which is fine for this use case
+   - Using backticks (`) allows us to embed variables with ${variable} method
 */
